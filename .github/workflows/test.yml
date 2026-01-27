@@ -1,0 +1,40 @@
+name: Test
+
+on:
+  push:
+    branches: [ main, ci ]
+  pull_request:
+    branches: [ main, ci ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.27.0
+          node-version: 24.13.0
+
+      - name: Test shamefullyHoist_default (no config)
+        working-directory: ./shamefullyHoist_default
+        run: |
+          echo "=== Installing dependencies ==="
+          pnpm install
+
+          echo "=== Running index.js ==="
+          node index.js
+
+      - name: Test shamefullyHoist_false (explicit false)
+        working-directory: ./shamefullyHoist_false
+        run: |
+          echo "=== Installing dependencies ==="
+          pnpm install
+
+          echo "=== Running index.js (should fail) ==="
+          node index.js || true

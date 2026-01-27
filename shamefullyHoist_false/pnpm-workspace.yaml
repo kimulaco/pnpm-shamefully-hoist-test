@@ -1,1 +1,3 @@
 shamefullyHoist: false
+
+useNodeVersion: 24.13.0
